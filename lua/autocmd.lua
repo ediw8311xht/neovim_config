@@ -9,12 +9,14 @@ MaxLinesCMP = 2000
 
 ---special settings based on filepath/filename 
 local special_settings = {
-  [ "*.page"                                 ] = function() dofile( LanguageSpecificDir .. "/gitit.lua" ) end,
-  [ "~/.bashrc"                              ] = function() dofile( LanguageSpecificDir .. "/bashrc.lua" ) end,
-  [ "~/.config/joplin-desktop/userstyle.css" ] = function() CMD.source( LanguageSpecificDir .. "/joplin_userstyle.vim" ) end,
-  [ "~/TEST/QUICK/*.cpp"                     ] = function() CMD.source( LanguageSpecificDir .. "/quick_cpp.vim"        ) end,
-  [ "*.asd"                                  ] = function() vim.bo.filetype="commonlisp" ; vim.bo.syntax="commonlisp" end,
-  [ "*.myst"                                 ] = function() vim.bo.filetype="myst"       ; vim.bo.syntax="myst" ; end,
+  [ WithHome("%s/.config/joplin-desktop/userstyle.css") ] = Bind(dofile,  LanguageSpecificDir .. "/joplin_userstyle.vim" ),
+  [ WithHome("%s/TEST/QUICK/*.cpp")                     ] = Bind(dofile,  LanguageSpecificDir .. "/quick_cpp.lua"        ),
+  [ WithHome("%s/.bashrc")                              ] = Bind(dofile,  LanguageSpecificDir .. "/bashrc.lua" ),
+
+  [ "*.page"    ] = Bind(dofile, LanguageSpecificDir .. "/gitit.lua" ),
+  [ "*.asd"     ] = function() vim.bo.filetype="commonlisp" ; vim.bo.syntax="commonlisp" end,
+  [ "*.myst"    ] = function() vim.bo.filetype="myst"       ; vim.bo.syntax="myst" ; end,
+  [ "*.jsp"     ] = Bind(dofile, LanguageSpecificDir .. "/jsp.lua" ), -- vim.bo.filetype="html" ; vim.bo.syntax="html"; end,
 }
 
 ---sets templates for extension. on new file with extension will read in template.

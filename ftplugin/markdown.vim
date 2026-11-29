@@ -48,7 +48,7 @@ MARKDOWN_KEYMAP = {
     [ '<C-l>'   ] = { false, "add $$ (latex)",          '$$<left>' },
   },
   n = {
-    [ '<C-l>'   ] = { false, "add $$ (latex)",          'i$$<left><esc>' },
+    -- [ '<C-l>'   ] = { false, "add $$ (latex)",          'i$$<left><esc>' },
   },
   v = {
     [ '<C-l>'   ] = { false, "surround with $ (latex)", 'c$<C-r>"$<esc>' },

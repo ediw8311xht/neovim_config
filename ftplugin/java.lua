@@ -41,4 +41,11 @@ KeyMapSetter2(java_leader_mappings, '<leader>', true, true)
 macro for setting getter/setter
 "ayeB"byeGkSb get aBvUhxA() {return this.a;}void set abvUhxA(b a) {this.a = a;}
 
+
+
+initialize vars
+02W"ayeW"byt;€ý5vU"cyeu
+
+getters setters
+opublic a getc() {return this.b;}public void setc(a b) {this.b = b;}
 --]]

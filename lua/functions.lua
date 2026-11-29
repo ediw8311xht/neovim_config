@@ -596,15 +596,20 @@ function PrintScriptOut(out)
   end
 end
 --- @param script string
---- @param opts? { path: string,
----                after: function,
+--- @param opts? {  
+---                path: string,
+---                after: fun(out : table),
 ---                silent: boolean,
----              }
+---                file_arg: boolean,
+---                bind: boolean,
+---               }
 --- @vararg any
 function ExecuteScript(script, opts, ...)
-  local options = opts or {}
-  local after = options.after or ( options.silent and DoNothing or PrintScriptOut )
-  local path = options.path or vim.g.dir_scripts
+  local options  = opts or {}
+  local after    = options.after or ( (options.silent and DoNothing) or PrintScriptOut )
+  local path     = options.path or vim.g.dir_scripts
+  local file_arg = options.file_arg
+  local args = { ... }
   if not path and not FN.isdirectory(path) then
     error(Printf("vim.g._dir_scripts isn't set or couldn't be found. value: '%s' ", path))
   end
@@ -614,8 +619,18 @@ function ExecuteScript(script, opts, ...)
     error(Printf("File '%s' not found", fullpath))
   end
 
+
+  -- add full path of file if file_arg is set
+  if file_arg then
+    table.insert(args, FN.expand("%:p"))
+  end
+
   -- vim.print({fullpath, ...})
-  return vim.system({ fullpath, ... }, after)
+  if options.bind then
+    return Bind(vim.system, { fullpath, unpack(args) }, after )
+  else
+    return vim.system({ fullpath, unpack(args) }, after)
+  end
 end
 
 function SubAllBuffers(x, y)
@@ -623,6 +638,10 @@ function SubAllBuffers(x, y)
   CMD.bufdo(
     repl
   )
+end
+
+function WithHome(path)
+  return Printf(path, HOME)
 end
 
 -- API.nvim_create_user_command("PadLine",

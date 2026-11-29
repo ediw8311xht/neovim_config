@@ -8,11 +8,11 @@ vim.g.lsp_lang_servers = {
   "harper", "harper_ls", "marksman" -- "jdtls", "cl-lsp", "sextant",
 }
 
-require("lspsaga").setup({
-  lightbulb = {
-    sign = false,
-  },
-})
+-- require("lspsaga").setup({
+--   lightbulb = {
+--     sign = false,
+--   },
+-- })
 
 vim.lsp.config('*', {
   capabilities = {

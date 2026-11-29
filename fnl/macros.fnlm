@@ -3,41 +3,50 @@
 ;; .nfnl.fnl config so you don't need to prefix globals like _G.vim.*
 ;; {:compiler-options {:compilerEnv _G}}
 
-(fn handle-f [] false )
-(fn register-binding [{: mode : key}
-                      {: typet
-                       : val
-                       : desc
-                       : remap
-                       : expr
-                       : with_leader
-                       : silent}]
+(fn multi-tset [tble vals]
+  (each [k v (pairs vals)]
+    (tset tble k v)))
+
+(fn register-binding [{: key : mode}
+                        {: map-type
+                         : val
+                         : desc
+                         : remap
+                         : expr
+                         : with_leader
+                         : silent}]
   (local with_leader (= with_leader true))
   (local remap (= remap true))
-  (var typet (or typet :normal))
+  (var map-type (or map-type :default))
   (var key (if with_leader (.. "," key) key))
   (var val val)
-  (case (string.lower typet)
-    :cmd (set val (.. :<CMD> val :<CR>))
-    :vim_command (set val (.. ":" val :<CR>))
-    :vim_function (set val (.. ":call " val :<CR>))
-    :lua (set val (.. ":lua " val :<CR>))
-    :cmd_lua (set val (.. "<CMD>lua " val :<CR>))
-    :normal nil)
+  (case (string.lower map-type)
+    :cmd          (set val (.. :<CMD>      val :<CR>))
+    :vim_command  (set val (.. ":"         val :<CR>))
+    :vim_function (set val (.. ":call "    val :<CR>))
+    :lua          (set val (.. ":lua "     val :<CR>))
+    :cmd_lua      (set val (.. "<CMD>lua " val :<CR>))
+    :default nil
+    _        nil)
   `(do
      (vim.keymap.set ,mode ,key ,val
                      {:desc ,desc :remap ,remap :expr ,expr :silent ,silent})
      ,(when desc
         `((. (require :which-key) :add) {1 ,key :desc ,desc :mode ,mode}))))
 
-(fn register-binding-multiple [{ : with_leader } base_table]
-  (local result `(do))
+(fn register-binding-multiple [{: with_leader} base_table]
+  (local result `(do
+                   ))
   (each [mode sub_table (pairs base_table)]
-    (each [key mapping (pairs sub_table)]
-      (when (~= with_leader nil) (tset mapping :with_leader with_leader))
-      (each [_ i (ipairs (register-binding {: key : mode} mapping))]
+    (each [key [desc val opts] (pairs sub_table)]
+      (match val
+        [map-type nval] (multi-tset opts {:map-type map-type :val nval})
+        nval            (multi-tset opts {:map-type :default  :val nval}))
+      (tset opts :with_leader (not= with_leader nil))
+      (tset opts :desc desc)
+      (each [_ i (ipairs (register-binding {: key : mode} opts))]
         (when (not= i `do)
-            (table.insert result i)))))
+          (table.insert result i)))))
   result)
 
 {: register-binding : register-binding-multiple}
