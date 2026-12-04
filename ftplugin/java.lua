@@ -1,4 +1,5 @@
 
+
 require("java").setup({
   spring_boot_tools = {
     enable = true,
@@ -8,13 +9,32 @@ require("java").setup({
   },
 })
 
+vim.lsp.config("jdtls", { 
+  settings = {
+    eclipse = {
+      downloadSources = true,
+    },
+    maven = {
+      downloadSources = true,
+    },
+    implementationsCodeLens = {
+      enabled = true,
+    },
+    referencesCodeLens = {
+      enabled = true,
+    },
+    references = {
+      includeDecompiledSources = true,
+    },
+  }
+})
 vim.lsp.enable('jdtls')
 
 
 local java_leader_mappings = {
    n = {
     A   = { group="[java]" },
-    Ai  = { desc="[java] ui",            lua_call="require('java').profile.ui()", },
+    Ai  = { desc="[java] ui",          lua_call="require('java').profile.ui()", },
     Ax  = { desc="run main",           cmd="JavaRunnerRunMain", },
 
     AX  = { group="run/build", },
@@ -23,18 +43,17 @@ local java_leader_mappings = {
     AXm = { desc="run current method", cmd="JavaTestRunCurrentMethod", },
 
     x   = { group="[java] simple", },
-    xx  = { desc="[java] exec", default=Bind(ExecuteScript, "basic_java.sh") },
-    xX  = { desc="[java] exec args", default=':lua ExecuteScript( "basic_java.sh", ' },
+    xx  = { desc="[java] exec",       default=Bind(ExecuteScript, "basic_java.sh") },
+    xX  = { desc="[java] exec args",  default=':lua ExecuteScript( "basic_java.sh", ' },
    },
  }
-
-
-
-
 
 -- KeyMapSetter2(java_leader_mappings, '', true, true) 
 KeyMapSetter2(java_leader_mappings, '<leader>', true, true)
 
+--- automatically creates getter and setter for an attribute
+--- hi
+FN.setreg("f", '"ayeB"byeGkS\18b get \18a\27BvUhxA() {\13return this.\18a;\13}\13\13void set \18a\27BvUhxA(\18b \18a) {\13this.\18a = \18a;\13}\27A\13', '')
 
 --[[
 
