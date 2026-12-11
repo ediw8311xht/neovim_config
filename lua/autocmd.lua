@@ -115,6 +115,12 @@ handle_auto_commands(MyAutoCommands)
 set_templates(template_extensions)
 set_buffer_autocommands(special_settings)
 
+function KeyWordSet(ev)
+  vim.keymap.set({ "n", "x" }, "K", vim.lsp.buf.hover, { buffer = ev.buf, silent = true })
+end
+
+vauto({"LspAttach"}, { callback = KeyWordSet })
+
 
 -- {{{ commented out
 -- vauto({ "BufNewFile", "BufRead" }, {

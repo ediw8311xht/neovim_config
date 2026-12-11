@@ -27,6 +27,9 @@ endfu
 
 call HTMLMain()
 
+"let g:my_highlight['']['htmlTag'] = { 'gui': 'none', 'guifg': '', 'guibg': '' }
+"lua CorrectColors()
+
 
 "
 ""nnoremap <leader>r  i<img src="images/"/><esc>F"i

@@ -2,7 +2,8 @@
 
 ---@diagnostic disable: deprecated
 function IsEmpty(tbl)
-  return next(tbl) == nil
+  local next = next
+  return tbl == nil or next(tbl) == nil
 end
 
 ---Deep copy

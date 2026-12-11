@@ -1,11 +1,19 @@
+
+-- opts {{{
 local telescope_utils = require("telescope.utils")
 local default_telescope_opts = {
-  path_display = {
-    size = 3,
-  },
+  path_display = { size = 3, },
+}
+local telescope_which_key = {
+  name_width = 25, -- typically leads to smaller floats
+  max_height = 0.5, -- increase potential maximum height
+  separator = " > ", -- change sep between mode, keybind, and name
+  close_with_action = false, -- do not close float on action
 }
 vim.g.telescope_opts = TableDifference(default_telescope_opts, vim.g.telescope_opts or {})
+--}}}
 
+-- functions {{{
 function RemoveBeginningPaths(path)
   local path_max = vim.g.telescope_opts.path_display.size
   local gsub = "^(.*/)(" .. string.rep("[^//]+/", path_max - 1) .. "[^//]*)$"
@@ -50,7 +58,9 @@ local function my_path_display(opts, path)
   }
   return create_output_and_highlights(outlist)
 end
+-- }}}
 
+-- telescope opts {{{
 MyTelescopeOpts = {
   defaults = {
     color_devicons        = true,
@@ -76,14 +86,10 @@ MyTelescopeOpts = {
     },
     mappings = {
       n = {
-        ["?"] = require("telescope.actions.generate").which_key {
-          name_width = 20, -- typically leads to smaller floats
-          max_height = 0.5, -- increase potential maximum height
-          separator = " > ", -- change sep between mode, keybind, and name
-          close_with_action = false, -- do not close float on action
-        },
+        ["?"]       = require("telescope.actions.generate").which_key(telescope_which_key),
       },
       i = {
+        ["<C-/>"]   = require("telescope.actions.generate").which_key(telescope_which_key),
         ["<C-t>"]   = require("telescope.actions.layout").toggle_preview,
         ["<C-S-t>"] = require("telescope.actions").select_tab,
         ["<C-g>"]   = require("telescope.actions").preview_scrolling_down,
@@ -97,9 +103,13 @@ MyTelescopeOpts = {
     },
   },
 }
+
 require("telescope").setup(MyTelescopeOpts)
--- require("telescope").setup(vim.g.telescope_opts)
--- local builtin = require("telescope.builtin")
--- local themes = require("telescope.themes")
--- builtin.find_files(themes.get_ivy(vim.g.telescope_opts))
---
+-- }}}
+
+--[[ -- commented out {{{
+require("telescope").setup(vim.g.telescope_opts)
+local builtin = require("telescope.builtin")
+local themes = require("telescope.themes")
+builtin.find_files(themes.get_ivy(vim.g.telescope_opts))
+--]] -- }}}

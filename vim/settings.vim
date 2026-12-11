@@ -5,6 +5,7 @@ let g:python3_host_prog="/usr/bin/python"
 filetype on
 filetype plugin on
 syntax enable
+scriptencoding utf-8
 "set tags=$HOME/.config/.ctags
 set autoread "check for changes
 set title
@@ -63,7 +64,8 @@ set foldcolumn=1
 set sessionoptions=blank,buffers,curdir,help,tabpages,winsize,winpos,terminal,globals
 "set viewoptions=cursor,folds
 set viewoptions=cursor
-set fillchars=fold:\ ,horiz:█,vert:░
+set fillchars=fold:\ ,horiz:█,vert:┃
+"set fillchars=fold:\ ,horiz:█,vert:░
 set background=dark
 set scrolloff=5
 set exrc "enable project-local configuration |exrc|

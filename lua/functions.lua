@@ -517,9 +517,12 @@ end
 ---@return nil
 function FZFBuffersWithExtension(ext)
   local buffers = {}
+  vim.print("HI")
   ---@diagnostic disable-next-line: redefined-local
   local ext = ext or GetExtension("%", { glob = true })
+  vim.print(ext)
   for _, bufnr in ipairs(API.nvim_list_bufs()) do
+    vim.print(bufnr)
     if API.nvim_buf_is_valid(bufnr) and vim.bo[bufnr].buflisted then
       local buf_ext = GetExtension("#" .. bufnr, { glob = true })
       if buf_ext == ext then

@@ -3,21 +3,38 @@
 ---@diagnostic disable: unused-local, unused-function
 
 -- {{{
+local function call_telescope_builtin(com, opts)
+  local topts = vim.g.telescope_opts or {}
+  local options = IsEmpty(opts) and topts or TableDifference(topts, opts, nil)
+  require("telescope.builtin")[com](require("telescope.themes").get_ivy(options))
+end
+
 local function my_buffers()
-  require("telescope.builtin").buffers(require("telescope.themes").get_ivy({ignore_current_buffer=true, disable_coordinates = true, sort_mru=true, bufnr_width=0}))
+  local opts = {ignore_current_buffer=true, disable_coordinates = true, sort_mru=true, bufnr_width=0}
+  call_telescope_builtin("buffers", opts) 
 end
 
 local function my_live_grep()
-  require("telescope.builtin").live_grep(require("telescope.themes").get_ivy({grep_open_files = true, disable_coordinates = true}))
+  local opts = {grep_open_files = true, disable_coordinates = true}
+  call_telescope_builtin("live_grep", opts)
 end
 
 local function my_files()
-  require("telescope.builtin").find_files(require("telescope.themes").get_ivy(vim.g.telescope_opts))
+  call_telescope_builtin("find_files")
 end
--- }}}
 
+local function find_with_extension(cwd)
+  local opts = { cwd = cwd, search_file = "*."..FN.expand("%:e") }
+  call_telescope_builtin("find_files", opts)
+end
+--   require("telescope.builtin").find_files(
+--     require("telescope.themes")
+--     .get_ivy(TableDifference(vim.g.telescope_opts,))
+-- end
+-- lua a.find_files({find_command = })
 -- Remember:
 -- innoremap <expr> key command
+-- }}}
 LEADER_MAPPINGS = {
   n = {
     ---[misc]
@@ -104,7 +121,7 @@ LEADER_MAPPINGS = {
     Me    = { desc='telescope',                 cmd='Telescope'},
     ---[group] open
     O     = { group="open"},
-    Ob    = { desc='[open] buffers with extension', default=FZFBuffersWithExtension},
+    Ob    = { desc='[open] buffers with extension', default=find_with_extension, silent=false},
     OBb   = { desc='[open] w/ $BROWSER',        cmd='!"${BROWSER:-"brave"}"  %:p', silent=true},
     OBq   = { desc='[open] w/ qutebrowser',     cmd='!"qutebrowser" %:p', silent=true},
     ONb   = { desc='[open-new] buffer',         cmd='enew'},
