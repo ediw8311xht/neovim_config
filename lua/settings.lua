@@ -1,3 +1,4 @@
+
 --[[ vim {{{ --]]
 -- vim.fn.sign_define("DiagnosticSignHint", { text="", texthl="" })
 vim.g.mapleader         = " "
@@ -126,4 +127,40 @@ vim.g.my_toggles = {
 API.nvim_set_option_value("statusline",  vim.g.my_statuslines.default, {})
 API.nvim_set_option_value("titlestring", vim.g.my_titlestring.default, {})
 API.nvim_set_option_value("tabline",     vim.g.my_tabline.default,     {})
+
+
+vim.opt.backup         = true
+vim.opt.exrc           = true -- "enable project-local configuration | vim.opt.exrc |
+vim.opt.hidden         = true
+vim.opt.magic          = true
+vim.opt.number         = true
+vim.opt.relativenumber = true
+vim.opt.ruler          = true
+vim.opt.secure         = true
+vim.opt.splitbelow     = false
+vim.opt.splitright     = false
+vim.opt.wildmenu       = true
+vim.opt.wrap           = false
+vim.opt.wildmode       = {"longest","list","full"}
+vim.opt.wildoptions    = {"fuzzy"}
+vim.opt.wildignore     = {"*.o", "*.a", "__pycache__"}
+vim.opt.lispwords:append({
+  "define-compiler-macro",
+  -- fiveam
+  "def-suite", "test",
+  -- mine
+  "λ", "bind-places", "bindm", "defun-memoize", "pipe-arrow",
+  "defstruct-with-helpers", "defclass-with-helpers",
+})
 -- }}}
+
+--[[ backup/swap files {{{ --]]
+-- creates swap dir at ~/.mynvim
+-- backupdir at ~/.mynvim/$PID/
+vim.g.my_nvim_swap_dir           = FN.expand("~/.mynvim/")
+FN.mkdir(vim.g.my_nvim_swap_dir, "p", "0700") -- ensure swap dir exists
+vim.g.my_nvim_backup_dir_current = Printf("%s/%s", vim.g.my_nvim_swap_dir, FN.getpid())
+vim.opt.backupdir                = vim.nvim_backup_swap
+vim.opt.directory                = vim.nvim_backup_swap
+vim.opt.undodir                  = FN.expand("~/.mynvim/undo_dir")
+--}}}

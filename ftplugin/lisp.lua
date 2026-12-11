@@ -3,15 +3,6 @@
 -- duplicate alias because of hardlink (lisp.lua)
 ---@alias EvalOptions { add_to_history: boolean }
 
-vim.opt.lispwords:append { -- {{{
-  "define-compiler-macro",
-  -- fiveam
-  "def-suite", "test",
-  -- mine
-  "λ", "bind-places", "bindm", "defun-memoize", "pipe-arrow",
-  "defstruct-with-helpers", "defclass-with-helpers",
-} -- }}}
-
 -- {{{ lisp settings
 vim.g.paredit_help   = "$MY_INFORMATION/lisp/paredit.md"
 vim.g.vlime_help     = "$MY_INFORMATION/lisp/vlime.md"
